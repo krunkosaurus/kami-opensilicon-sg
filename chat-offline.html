@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#dad7d0">
+  <meta name="robots" content="noindex">
+  <title>Kami is Briefly Offline · Sanctuary as Care Symposium</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ef;
+      --silver: #dad7d0;
+      --ink: #242124;
+      --muted: #5a5257;
+      --plum: #753561;
+      --plum-soft: rgba(117, 53, 97, 0.10);
+      --plum-border: rgba(117, 53, 97, 0.28);
+      --rule: #b8b0a5;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    h1, p { margin: 0; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+      padding: clamp(16px, 4vw, 48px) clamp(16px, 4vw, 48px) 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 252, 244, 0.65), transparent 48%),
+        radial-gradient(circle at 82% 85%, rgba(117, 53, 97, 0.08), transparent 48%),
+        var(--silver);
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      padding-block: clamp(12px, 3svh, 36px);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 18px;
+      padding: clamp(24px, 5vw, 44px) clamp(20px, 5vw, 40px);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.8) inset,
+        0 20px 50px rgba(36, 33, 36, 0.11);
+      animation: rise 420ms ease-out both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--plum);
+      background: var(--plum-soft);
+      border: 1px solid var(--plum-border);
+    }
+
+    .led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--plum);
+      animation: breathe 2.4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.35; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    .chip-mark {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .event {
+      color: var(--plum);
+      font-size: 13.5px;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font: 400 clamp(2.15rem, 6.2vw, 3.1rem)/1.06 var(--serif);
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      color: var(--plum);
+      font-weight: inherit;
+    }
+
+    .lead {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .note {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .hardware-box {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px 14px;
+      align-items: baseline;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(218, 215, 208, 0.42);
+      border: 1px solid rgba(169, 162, 152, 0.55);
+      margin-bottom: 24px;
+      font-size: 13.5px;
+    }
+
+    .hw-label {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hw-val {
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 1px solid var(--plum);
+      background: var(--plum);
+      color: #fdfbf7;
+      font: 600 14.5px/1 system-ui, sans-serif;
+      padding: 13px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover { background: #602a4f; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 550;
+      background: transparent;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    @media (max-width: 520px) {
+      .btn-primary { width: 100%; }
+      .btn-link { flex: 1 1 auto; }
+    }
+
+    .btn-link:hover {
+      border-color: var(--plum);
+      background: var(--plum-soft);
+    }
+
+    .status-line {
+      margin-top: 16px;
+      min-height: 20px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--plum);
+      outline-offset: 3px;
+    }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      border-top: 1px solid var(--rule);
+      padding-block: 12px max(14px, env(safe-area-inset-bottom));
+      font-size: 12.5px;
+      font-weight: 550;
+      color: var(--muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" aria-labelledby="title">
+      <div class="header-row">
+        <span class="pill"><span class="led" aria-hidden="true"></span> DGX Sparks · Switching Locations</span>
+        <svg class="chip-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M16 4v7M24 4v7M32 4v7M16 37v7M24 37v7M32 37v7M4 16h7M4 24h7M4 32h7M37 16h7M37 24h7M37 32h7" stroke="#877d72" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M24 4v7M37 24h7" stroke="#753561" stroke-width="2.1" stroke-linecap="round"/>
+          <rect x="12" y="12" width="24" height="24" rx="4" fill="#ebe6dc" stroke="#753561" stroke-width="1.8"/>
+          <rect x="18" y="18" width="12" height="12" rx="2" fill="#f7f5ef" stroke="#877d72" stroke-width="1.4"/>
+          <circle cx="24" cy="24" r="2.6" fill="#753561"/>
+        </svg>
+      </div>
+
+      <p class="event">Sanctuary as Care Symposium</p>
+      <h1 id="title">Kami is <em>in transit.</em></h1>
+
+      <p class="lead">
+        The local <strong>DGX Spark</strong> machines powering Kami are temporarily powered down while switching locations.
+      </p>
+      <p class="note">
+        Because Kami runs locally on physical hardware rather than a remote cloud cluster, chat takes a short pause whenever the Sparks are moved. Try again in a bit — this page will reconnect automatically once they're plugged back in.
+      </p>
+
+      <div class="hardware-box" role="status" aria-live="polite">
+        <span class="hw-label">Compute</span>
+        <span class="hw-val">NVIDIA DGX Spark cluster · offline (relocating)</span>
+        <span class="hw-label">Endpoint</span>
+        <span class="hw-val">kami.opensilicon.sg/chat/</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="retry-btn" type="button">Check if Sparks are back</button>
+        <a class="btn-link" href="/">Back to Display</a>
+        <a class="btn-link" href="https://opensilicon.sg/showcase/" rel="noopener">Symposium Programme</a>
+      </div>
+
+      <p class="status-line" id="status-line">Auto-checking every 20 seconds…</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>In the Ether 3.0: The Rise of Sanctuary Technologies</span>
+    <span>ArtScience Museum · 3–4 December 2026</span>
+  </footer>
+
+  <script>
+    (() => {
+      const btn = document.getElementById("retry-btn");
+      const status = document.getElementById("status-line");
+      let checking = false;
+
+      function stamp() {
+        return new Date().toLocaleTimeString("en-SG", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
+      }
+
+      async function checkChat(manual) {
+        if (checking) return;
+        checking = true;
+        btn.disabled = true;
+        status.textContent = "Pinging the DGX Sparks…";
+        try {
+          const res = await fetch("/chat/", { cache: "no-store", redirect: "follow" });
+          if (res.status < 500) {
+            status.textContent = "Sparks are online! Opening Kami chat…";
+            window.location.replace("/chat/");
+            return;
+          }
+          status.textContent = `Checked ${stamp()} — DGX Sparks still offline. Retrying in 20s…`;
+        } catch {
+          status.textContent = `Checked ${stamp()} — unable to reach server. Retrying in 20s…`;
+        } finally {
+          checking = false;
+          btn.disabled = false;
+        }
+      }
+
+      btn.addEventListener("click", () => checkChat(true));
+      setInterval(() => {
+        if (!document.hidden) checkChat(false);
+      }, 20000);
+    })();
+  </script>
+</body>
+</html>
