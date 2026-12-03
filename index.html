@@ -1,263 +1,65 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-SG">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hi, I'm Kami — OpenSilicon</title>
-  <meta name="description" content="Prompt, brainstorm, and create images &amp; videos in your own private session — and pick it up seamlessly on your phone." />
-  <meta name="theme-color" content="#070a12" />
-  <link rel="canonical" href="https://kami.opensilicon.sg/" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="OpenSilicon · Kami" />
-  <meta property="og:url" content="https://kami.opensilicon.sg/" />
-  <meta property="og:title" content="Hi, I'm Kami — OpenSilicon" />
-  <meta property="og:description" content="Prompt, brainstorm, and create images &amp; videos in your own private session — and pick it up seamlessly on your phone." />
-  <meta property="og:image" content="https://kami.opensilicon.sg/og-image.png" />
-  <meta property="og:image:secure_url" content="https://kami.opensilicon.sg/og-image.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Hi, I'm Kami — OpenSilicon Singapore landing card with glowing violet orb and QR code" />
-  <meta property="og:locale" content="en_US" />
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://kami.opensilicon.sg/" />
-  <meta name="twitter:title" content="Hi, I'm Kami — OpenSilicon" />
-  <meta name="twitter:description" content="Prompt, brainstorm, and create images &amp; videos in your own private session — and pick it up seamlessly on your phone." />
-  <meta name="twitter:image" content="https://kami.opensilicon.sg/og-image.png" />
-  <meta name="twitter:image:alt" content="Hi, I'm Kami — OpenSilicon Singapore landing card" />
-
-  <style>
-    :root {
-      --bg: #070a12;
-      --card: rgba(14, 19, 32, 0.82);
-      --border: rgba(167, 139, 250, 0.25);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --violet: #a78bfa;
-      --cyan: #38bdf8;
-      --mint: #34d399;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 25% 20%, rgba(167, 139, 250, 0.18), transparent 45%),
-        radial-gradient(circle at 75% 80%, rgba(56, 189, 248, 0.16), transparent 45%),
-        var(--bg);
-      overflow-x: hidden;
-    }
-
-    .card {
-      width: min(560px, 100%);
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 40px 34px;
-      text-align: center;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
-    }
-
-    .orb-wrap {
-      display: inline-grid;
-      place-items: center;
-      margin-bottom: 22px;
-      animation: float 3.4s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
-    }
-
-    .orb {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #e0e7ff, var(--violet) 48%, #312e81 100%);
-      box-shadow:
-        0 0 32px rgba(167, 139, 250, 0.55),
-        0 0 70px rgba(56, 189, 248, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .eye {
-      width: 8px;
-      height: 11px;
-      border-radius: 999px;
-      background: #0b1020;
-      animation: blink 4.2s infinite;
-    }
-
-    @keyframes blink {
-      0%, 92%, 100% { transform: scaleY(1); }
-      95% { transform: scaleY(0.12); }
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--mint);
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      margin-bottom: 18px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--mint);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-      70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-    }
-
-    h1 {
-      font-size: clamp(30px, 6vw, 44px);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      margin-bottom: 14px;
-    }
-
-    h1 .name {
-      background: linear-gradient(90deg, var(--violet), var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .sub {
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.65;
-      margin: 0 auto 26px;
-      max-width: 430px;
-    }
-
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 16px;
-      color: #070a12;
-      background: linear-gradient(135deg, var(--violet), var(--cyan));
-      box-shadow: 0 12px 34px rgba(167, 139, 250, 0.35), 0 0 24px rgba(56, 189, 248, 0.22);
-      transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
-    }
-
-    .cta:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-      box-shadow: 0 16px 40px rgba(167, 139, 250, 0.45), 0 0 32px rgba(56, 189, 248, 0.32);
-    }
-
-    .cta:active { transform: scale(0.98); }
-
-    .meta {
-      margin-top: 14px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .qr-section {
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(148, 163, 184, 0.16);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .qr-frame {
-      background: #ffffff;
-      padding: 10px;
-      border-radius: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      line-height: 0;
-    }
-
-    .qr-frame img {
-      width: 156px;
-      height: 156px;
-      display: block;
-      border-radius: 6px;
-    }
-
-    .qr-label {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .qr-url {
-      font-size: 12px;
-      color: var(--violet);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      opacity: 0.9;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#dad7d0">
+  <title>Meet Kami · Sanctuary as Care Symposium</title>
+  <meta name="description" content="Try local AI at the Sanctuary as Care Symposium, ArtScience Museum.">
+  <link rel="canonical" href="https://kami.opensilicon.sg/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kami">
+  <meta property="og:url" content="https://kami.opensilicon.sg/">
+  <meta property="og:title" content="Meet Kami · Sanctuary as Care Symposium">
+  <meta property="og:description" content="Try local AI at the Sanctuary as Care Symposium, ArtScience Museum.">
+  <meta property="og:image" content="https://kami.opensilicon.sg/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kami preview card with a violet orb and a QR code">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meet Kami · Sanctuary as Care Symposium">
+  <meta name="twitter:description" content="Try local AI at the Sanctuary as Care Symposium, ArtScience Museum.">
+  <meta name="twitter:image" content="https://kami.opensilicon.sg/og-image.png">
+  <meta name="twitter:image:alt" content="Kami preview card with a violet orb and a QR code">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css?v=20">
+  <script src="./display.js" defer></script>
+  <script src="./pond.js?v=9" defer></script>
+  <script src="./board.js?v=19" defer></script>
 </head>
 <body>
-  <main class="card">
-    <div class="orb-wrap" aria-hidden="true">
-      <div class="orb">
-        <span class="eye"></span>
-        <span class="eye"></span>
-      </div>
-    </div>
+  <div class="poster">
+    <canvas class="pond" aria-hidden="true" hidden></canvas>
+    <main class="main">
+      <section class="intro" aria-labelledby="title">
+        <p class="event">Sanctuary as Care Symposium</p>
+        <h1 id="title">Meet <em>Kami.</em></h1>
+        <p class="description">Try Local AI at the Symposium</p>
+      </section>
 
-    <div>
-      <span class="pill"><span class="dot"></span> online in Singapore</span>
-    </div>
+      <figure class="scan">
+        <div class="qr-frame">
+          <canvas class="qr-board" aria-hidden="true" hidden></canvas>
+          <canvas class="qr-signal" aria-hidden="true" hidden></canvas>
+          <a class="qr" href="https://kami.opensilicon.sg/chat/">
+            <img src="./qr.svg" alt="QR code to open Kami chat" width="330" height="330">
+          </a>
+        </div>
+        <figcaption>
+          <p class="scan-label">Scan to chat with Kami</p>
+          <p class="prompt-label">Try asking Kami</p>
+          <p class="prompt-question">“What is sanctuary technology?”</p>
+        </figcaption>
+      </figure>
+    </main>
 
-    <h1>Hi, I'm <span class="name">Kami</span>.</h1>
-
-    <p class="sub">
-      Prompt, brainstorm, and create images &amp; videos in your own private session —
-      and pick it up seamlessly on your phone.
-    </p>
-
-    <a class="cta" href="/chat/">Start Chatting →</a>
-    <div class="meta">Private session · No sign-up required · Phone QR sync built in</div>
-
-    <div class="qr-section">
-      <div class="qr-frame">
-        <img src="/qr.svg" alt="QR code for https://kami.opensilicon.sg/" width="156" height="156" />
-      </div>
-      <div class="qr-label">Scan to open on your phone</div>
-      <div class="qr-url">https://kami.opensilicon.sg</div>
-    </div>
-  </main>
+    <footer class="foot">
+      <span>In the Ether 3.0: The Rise of Sanctuary Technologies</span>
+      <span>ArtScience Museum · 3–4 December 2026</span>
+    </footer>
+  </div>
 </body>
 </html>
